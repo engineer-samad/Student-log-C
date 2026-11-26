@@ -4,12 +4,14 @@
 #include <stdlib.h>
 #include <string.h>
 
+/* Print a centered title inside the application's standard banner frame. */
 void printBanner(const char *title) {
     printf("\n+----------------------------------------------------------+\n");
     printf("| %-56s |\n", title);
     printf("+----------------------------------------------------------+\n");
 }
 
+/* Read a trimmed line of text, or an empty string at end of input. */
 void readLine(const char *prompt, char *buffer, int size) {
     int ch;
     size_t n, start = 0;
@@ -33,6 +35,7 @@ void readLine(const char *prompt, char *buffer, int size) {
     buffer[n] = '\0';
 }
 
+/* Prompt until the user enters an integer within the inclusive range. */
 int readInt(const char *prompt, int min, int max) {
     char line[100], extra;
     int v;
@@ -45,6 +48,7 @@ int readInt(const char *prompt, int min, int max) {
     }
 }
 
+/* Prompt until the user enters a finite floating-point value in range. */
 float readFloat(const char *prompt, float min, float max) {
     char line[100], extra;
     float v;
@@ -57,6 +61,7 @@ float readFloat(const char *prompt, float min, float max) {
     }
 }
 
+/* Validate a name as containing at least one letter and allowed separators. */
 int validName(const char *s) {
     int letter = 0;
     while (*s) {
@@ -68,6 +73,7 @@ int validName(const char *s) {
     return letter;
 }
 
+/* Validate a student ID as containing at least one alphanumeric character. */
 int validID(const char *s) {
     int alnum = 0;
     while (*s) {
@@ -79,6 +85,7 @@ int validID(const char *s) {
     return alnum;
 }
 
+/* Validate a department name as containing at least one letter. */
 int validDept(const char *s) {
     int letter = 0;
     while (*s) {

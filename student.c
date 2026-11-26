@@ -1,6 +1,7 @@
 #include "common.h"
 #include <string.h>
 
+/* Find a student by ID and return its array index, or -1 if absent. */
 static int findID(const char *id) {
     int i;
     for (i = 0; i < studentCount; ++i) {
@@ -9,9 +10,10 @@ static int findID(const char *id) {
     return -1;
 }
 
+/* Prompt until a unique, valid student ID is entered. */
 static void getID(char *id, int size) {
     for (;;) {
-        readLine("  Student ID (e.g. CS-26029): ", id, size);
+        readLine("  Student ID (e.g. CS-XXXXX): ", id, size);
         if (!validID(id)) {
             puts("  [!] Invalid ID. Use letters, numbers, or hyphens only.");
         } else if (findID(id) >= 0) {
@@ -22,6 +24,7 @@ static void getID(char *id, int size) {
     }
 }
 
+/* Prompt until a valid student name is entered. */
 static void getName(char *name, int size) {
     do {
         readLine("  Student Name: ", name, size);
@@ -31,15 +34,17 @@ static void getName(char *name, int size) {
     } while (!validName(name));
 }
 
+/* Prompt until a valid department name is entered. */
 static void getDept(char *dept, int size) {
     do {
-        readLine("  Department (e.g. CIS): ", dept, size);
+        readLine("  Department (e.g. CIS/SE/XX): ", dept, size);
         if (!validDept(dept)) {
             puts("  [!] Use letters, spaces, '-', or '&' only.");
         }
     } while (!validDept(dept));
 }
 
+/* Add a new student record and save the updated records. */
 void addStudent(void) {
     Student s;
     printBanner("ADD NEW STUDENT");
@@ -60,6 +65,7 @@ void addStudent(void) {
     puts("  [OK] Student added successfully.");
 }
 
+/* Display all student records in tabular form. */
 void displayStudents(void) {
     int i;
     printBanner("ALL STUDENT RECORDS");
@@ -78,6 +84,7 @@ void displayStudents(void) {
     printf("  Total Students: %d\n", studentCount);
 }
 
+/* Search for a student and display their current details. */
 void searchStudent(void) {
     char id[ID_LEN], attStr[44];
     int i;
@@ -105,6 +112,7 @@ void searchStudent(void) {
     puts("+----------------------------------------------------------+");
 }
 
+/* Update a student's name, department, and semester. */
 void updateStudent(void) {
     char id[ID_LEN], name[NAME_LEN], dept[DEPT_LEN];
     int i, sem;
@@ -126,6 +134,7 @@ void updateStudent(void) {
     puts("  [OK] Student updated successfully.");
 }
 
+/* Delete a student and shift subsequent records into the removed position. */
 void deleteStudent(void) {
     char id[ID_LEN];
     int i, j;

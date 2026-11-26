@@ -1,6 +1,7 @@
 #include "common.h"
 #include <string.h>
 
+/* Enter and save marks for one existing student. */
 void enterMarks(void) {
     char id[ID_LEN];
     int i;
@@ -17,6 +18,7 @@ void enterMarks(void) {
     puts("  [OK] Marks saved successfully.");
 }
 
+/* Display marks, grades, GPA values, and pass status for all students. */
 void showResults(void) {
     int i;
     printBanner("ACADEMIC RESULTS & GPA");

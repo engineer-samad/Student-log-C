@@ -1,6 +1,7 @@
 #include "common.h"
 #include <string.h>
 
+/* Enter and save attendance totals for one existing student. */
 void enterAttendance(void) {
     char id[ID_LEN];
     int i, total, present;
@@ -20,6 +21,7 @@ void enterAttendance(void) {
     puts("  [OK] Attendance saved successfully.");
 }
 
+/* Display attendance percentages and shortages for all students. */
 void attendanceReport(void) {
     int i;
     printBanner("ATTENDANCE REPORT (75% THRESHOLD)");

@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+/* Authenticate an administrator with a maximum of three login attempts. */
 void adminLogin(void) {
     char u[40], p[40];
     int tries;
@@ -18,3 +19,4 @@ void adminLogin(void) {
     puts("  [X] Too many failed attempts. Exiting.");
     exit(0);
 }
+ 

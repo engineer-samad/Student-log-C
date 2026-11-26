@@ -1,6 +1,7 @@
 #include "common.h"
 #include <stdio.h>
 
+/* Present the main menu and dispatch the selected operation. */
 static void menu(void) {
     int c;
     do {
@@ -44,6 +45,7 @@ static void menu(void) {
     } while (c != 0);
 }
 
+/* Load persisted records, authenticate the administrator, and run the menu. */
 int main(void) {
     loadRecords();
     adminLogin();

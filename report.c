@@ -1,5 +1,6 @@
 #include "common.h"
 
+/* Sort a copy of the students by descending marks and display the merit list. */
 void showMeritList(void) {
     Student a[MAX_STUDENTS], t;
     int i, j;
@@ -29,6 +30,7 @@ void showMeritList(void) {
     puts("+------+-----------------+---------------------------+-----------------+--------+");
 }
 
+/* Calculate and display aggregate class performance statistics. */
 void showStatistics(void) {
     int i, pass = 0;
     float sum = 0.0f, high = 0.0f, low = 100.0f;

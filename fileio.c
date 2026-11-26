@@ -9,10 +9,12 @@
 #define MAKE_DIR(path) mkdir(path, 0755)
 #endif
 
+/* Create the data directory if it does not already exist. */
 static void ensureDataDir(void) {
     MAKE_DIR("data");
 }
 
+/* Persist the student count and all student records to the binary data file. */
 void saveRecords(void) {
     FILE *f;
     ensureDataDir();
@@ -28,6 +30,7 @@ void saveRecords(void) {
     fclose(f);
 }
 
+/* Load validated student records from the binary data file. */
 void loadRecords(void) {
     FILE *f;
     int n;
@@ -47,6 +50,7 @@ void loadRecords(void) {
     fclose(f);
 }
 
+/* Create a binary backup of the saved student records. */
 void backupRecords(void) {
     FILE *a = fopen(FILE_PATH, "rb"), *b;
     int c;
@@ -67,6 +71,7 @@ void backupRecords(void) {
     puts("  [OK] Backup saved to data/students_backup.dat.");
 }
 
+/* Export all student records as a CSV file. */
 void exportCSV(void) {
     FILE *f;
     int i;

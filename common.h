@@ -9,6 +9,7 @@
 #define ID_LEN 20
 #define FILE_PATH "data/students.dat"
 
+/* Store a student's identity, academic information, and attendance totals. */
 typedef struct {
     char id[ID_LEN];
     char name[NAME_LEN];
